@@ -1,19 +1,27 @@
-const tabList = document.querySelector('[role="tablist"]');
-const tabs = [...tabList.querySelectorAll('[role="tab"]')];
-const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
+const tabList = document.querySelector('.topic-tabs');
+const tabs = [...tabList.querySelectorAll('a')];
 
-function selectTab(index, focus = false) {
-  tabs.forEach((tab, i) => {
-    const selected = i === index;
-    tab.setAttribute('aria-selected', String(selected));
-    tab.tabIndex = selected ? 0 : -1;
-    panels[i].hidden = !selected;
-  });
-  if (focus) tabs[index].focus();
-  window.scrollTo({ top: 0, behavior: 'instant' });
+tabList.setAttribute('role', 'tablist');
+for (const tab of tabs) {
+  const panel = document.getElementById(tab.hash.slice(1));
+  tab.setAttribute('role', 'tab');
+  tab.setAttribute('aria-controls', panel.id);
+  panel.setAttribute('role', 'tabpanel');
+  panel.setAttribute('aria-labelledby', tab.id);
+  panel.tabIndex = 0;
 }
 
-tabs.forEach((tab, index) => tab.addEventListener('click', () => selectTab(index)));
+function syncTabs() {
+  const selectedTab = tabs.find(tab => tab.hash === window.location.hash) ?? tabs[0];
+  for (const tab of tabs) {
+    const selected = tab === selectedTab;
+    tab.setAttribute('aria-selected', String(selected));
+    tab.tabIndex = selected ? 0 : -1;
+  }
+}
+
+syncTabs();
+window.addEventListener('hashchange', syncTabs);
 tabList.addEventListener('keydown', event => {
   const current = tabs.indexOf(event.target);
   if (current < 0) return;
@@ -22,22 +30,33 @@ tabList.addEventListener('keydown', event => {
     ArrowRight: (current + 1) % tabs.length,
     Home: 0,
     End: tabs.length - 1,
+    ' ': current,
   };
-  if (event.key in targets) {
+  if (Object.hasOwn(targets, event.key)) {
     event.preventDefault();
-    selectTab(targets[event.key], true);
+    const tab = tabs[targets[event.key]];
+    if (tab.hash === window.location.hash) {
+      tab.focus();
+    } else {
+      window.addEventListener('hashchange', () => tab.focus(), { once: true });
+      window.location.hash = tab.hash;
+    }
   }
 });
 
+document.querySelector('.action-slot').hidden = false;
 document.querySelector('#copy-request').addEventListener('click', async () => {
-  const text = document.querySelector('#request-text');
+  const message = document.querySelector('#request-message').textContent.trim();
+  const fallback = document.querySelector('#copy-fallback');
   const copyStatus = document.querySelector('#copy-status');
   try {
-    await navigator.clipboard.writeText(text.value);
+    await navigator.clipboard.writeText(message);
     copyStatus.textContent = '요청 문구를 복사했어요.';
-    document.querySelector('#copy-fallback').hidden = true;
+    fallback.hidden = true;
   } catch {
-    document.querySelector('#copy-fallback').hidden = false;
+    const text = document.querySelector('#request-text');
+    text.value = message;
+    fallback.hidden = false;
     copyStatus.textContent = '아래 문구를 직접 복사해주세요.';
     text.focus();
     text.select();

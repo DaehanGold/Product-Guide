@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#245CE6">
-  <meta name="description" content="우드케이스 레이저 각인을 위한 AI·EPS 로고 원본 파일 준비 안내입니다.">
-  <title>우드케이스 각인 · 로고 원본 준비 안내</title>
+  <meta name="theme-color" content="#f1f5fb">
+  <meta name="description" content="우드케이스 레이저 각인에 필요한 로고 원본과 파일 요청 방법을 안내합니다.">
+  <title>우드케이스 각인 안내</title>
   <link rel="stylesheet" href="./style.css">
   <script src="./app.js" defer></script>
 </head>
@@ -13,60 +13,68 @@
   <main class="guide">
     <header class="intro">
       <h1>우드케이스 각인 안내</h1>
-      <p id="instructions">궁금한 내용을 하단 책갈피에서 골라보세요.</p>
     </header>
 
-    <div class="viewer" aria-describedby="instructions">
-      <section class="topic-panel" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview" tabindex="0">
-        <div class="card-art"><img src="./assets/card-01.png" width="1080" height="1350" alt="" fetchpriority="high"></div>
-        <div class="sr-only">
-          <h2>로고 각인, AI·EPS로 준비해주세요</h2>
-          <p>AI는 Adobe Illustrator 파일이에요. 우드케이스 레이저 각인에는 AI 또는 EPS 로고 원본이 필요해요.</p>
-        </div>
+    <div class="viewer">
+      <section class="topic-panel overview" id="panel-overview">
+        <h2><strong>AI 또는 EPS</strong> 로고 원본을 보내주세요</h2>
+        <p>우드케이스에 로고를 레이저로 새길 때 쓰는 파일이에요.</p>
+        <p class="file-note">AI는 Adobe Illustrator 파일이에요.</p>
       </section>
-      <section class="topic-panel" id="panel-original" role="tabpanel" aria-labelledby="tab-original" tabindex="0" hidden>
-        <div class="card-art"><img src="./assets/card-02.png" width="1080" height="1350" alt="" loading="lazy"></div>
-        <div class="sr-only">
-          <h2>왜 원본 파일이 필요한가요?</h2>
-          <p>각인할 로고의 선과 모양을 확인하기 위해서예요. 이미지는 픽셀로, 로고 원본은 선과 면 정보로 이루어져 있어요. 사진이나 캡처 이미지에는 이 선 정보가 담겨 있지 않아요.</p>
-        </div>
+
+      <section class="topic-panel" id="panel-original">
+        <h2>각인에는 로고의 선과 모양 정보가 필요해요</h2>
+        <dl class="comparison">
+          <div>
+            <dt>로고 원본</dt>
+            <dd>로고를 이루는 선과 면의 정보가 담겨 있어요.</dd>
+          </div>
+          <div>
+            <dt>사진과 캡처</dt>
+            <dd>작은 점(픽셀)으로 이루어져 있어요.</dd>
+          </div>
+        </dl>
       </section>
-      <section class="topic-panel" id="panel-formats" role="tabpanel" aria-labelledby="tab-formats" tabindex="0" hidden>
-        <div class="card-art"><img src="./assets/card-03.png" width="1080" height="1350" alt="" loading="lazy"></div>
-        <div class="sr-only">
-          <h2>이 파일로 보내주세요</h2>
-          <p>로고의 선 정보가 담긴 AI(.ai) 또는 EPS(.eps) 원본을 보내주세요. JPG, PNG, GIF, 캡처 이미지는 저희 서비스의 각인용 원본으로 사용할 수 없어요. 확장자만 바꿔도 원본 파일이 되지는 않아요.</p>
-        </div>
+
+      <section class="topic-panel" id="panel-formats">
+        <h2>보낼 수 있는 파일을 확인하세요</h2>
+        <dl class="comparison">
+          <div>
+            <dt>사용할 수 있어요</dt>
+            <dd><strong>AI(.ai) 또는 EPS(.eps) 로고 원본</strong></dd>
+          </div>
+          <div>
+            <dt>각인에 사용할 수 없어요</dt>
+            <dd>JPG, PNG, GIF, 캡처 이미지</dd>
+          </div>
+        </dl>
+        <p class="file-note">파일 이름 끝의 확장자만 바꿔도 로고 원본이 되지는 않아요.</p>
       </section>
-      <section class="topic-panel" id="panel-request" role="tabpanel" aria-labelledby="tab-request" tabindex="0" hidden>
-        <div class="card-art"><img src="./assets/card-04.png" width="1080" height="1350" alt="" loading="lazy"></div>
-        <div class="sr-only">
-          <h2>원본 파일이 없으신가요?</h2>
-          <p>로고를 제작한 디자이너나 업체에 아래처럼 요청해주세요.</p>
-          <blockquote>우드케이스 레이저 각인에 사용할 로고 AI 또는 EPS 원본 파일을 보내주세요.</blockquote>
-          <p>받으신 원본 파일을 그대로 전달해주세요.</p>
-        </div>
-        <div class="action-slot">
-          <button class="copy-button" id="copy-request" type="button">원본 요청 문구 복사</button>
+
+      <section class="topic-panel" id="panel-request">
+        <h2>로고를 만든 곳에<br>원본을 요청하세요</h2>
+        <p>디자이너나 제작 업체에 아래 문구를 보내세요.</p>
+        <blockquote id="request-message">우드케이스 레이저 각인에 사용할 로고 AI 또는 EPS 원본 파일을 보내주세요.</blockquote>
+        <div class="action-slot" hidden>
+          <button class="copy-button" id="copy-request" type="button">요청 문구 복사</button>
           <p class="copy-status" id="copy-status" role="status"></p>
-          <div id="copy-fallback" hidden>
-            <label for="request-text">아래 문구를 선택해 복사해주세요.</label>
-            <textarea id="request-text" readonly rows="3">우드케이스 레이저 각인에 사용할 로고 AI 또는 EPS 원본 파일을 보내주세요.</textarea>
+          <div class="copy-fallback" id="copy-fallback" hidden>
+            <label for="request-text">요청 문구를 선택해 복사하세요.</label>
+            <textarea id="request-text" readonly rows="3"></textarea>
           </div>
         </div>
+        <p class="file-note">받은 로고 원본은 그대로 전달해주세요.</p>
       </section>
     </div>
 
-    <nav class="topic-tabs" role="tablist" aria-label="궁금한 내용 선택">
-      <button type="button" id="tab-overview" role="tab" aria-controls="panel-overview" aria-selected="true" tabindex="0"><span>각인</span> <span>안내</span></button>
-      <button type="button" id="tab-original" role="tab" aria-controls="panel-original" aria-selected="false" tabindex="-1"><span>원본이</span> <span>필요한 이유</span></button>
-      <button type="button" id="tab-formats" role="tab" aria-controls="panel-formats" aria-selected="false" tabindex="-1"><span>가능한</span> <span>파일 형식</span></button>
-      <button type="button" id="tab-request" role="tab" aria-controls="panel-request" aria-selected="false" tabindex="-1"><span>원본이</span> <span>없을 때</span></button>
+    <nav class="topic-tabs" aria-label="각인 안내 항목">
+      <a id="tab-overview" href="#panel-overview">준비할 파일</a>
+      <a id="tab-original" href="#panel-original">원본이 필요한 이유</a>
+      <a id="tab-formats" href="#panel-formats">파일 형식</a>
+      <a id="tab-request" href="#panel-request">원본 요청 방법</a>
     </nav>
-    <noscript>
-      <style>.topic-panel[hidden] { display:block; } .topic-tabs,.action-slot { display:none; }</style>
-      <p class="no-script">안내 내용을 위에서부터 순서대로 확인해주세요.</p>
-    </noscript>
+
+
   </main>
 </body>
 </html>
