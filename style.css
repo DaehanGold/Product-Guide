@@ -73,18 +73,22 @@ body { margin: 0; }
   overflow: hidden;
   background: #fff;
 }
-.product-photo { aspect-ratio: 936 / 620; }
+.product-photo { border-radius: 14px; }
+.product-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
 .format-picture { aspect-ratio: 936 / 405; }
 
-/* Show the existing product photos and diagram without their original card text. */
-.product-photo img, .format-picture img {
+/* Show the existing comparison diagram without its original card text. */
+.format-picture img {
   position: absolute;
   width: 115.384616%;
   height: auto;
   max-width: none;
   left: -7.692308%;
 }
-.product-photo img { top: -67.419355%; }
 .format-picture img { top: -146.17284%; }
 
 figcaption {
@@ -94,6 +98,8 @@ figcaption {
   line-height: 1.5;
   text-align: center;
 }
+
+.image-note { font-size: 11px; }
 
 .file-types {
   display: grid;
