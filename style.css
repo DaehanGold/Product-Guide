@@ -67,8 +67,8 @@ body { margin: 0; }
 
 .overview h2 strong { color: var(--blue); }
 
-.product-example, .format-example { margin: 20px 0; }
-.product-photo, .format-picture {
+.product-example { margin: 20px 0; }
+.product-photo {
   position: relative;
   overflow: hidden;
   background: #fff;
@@ -78,34 +78,6 @@ body { margin: 0; }
   display: block;
   width: 100%;
   height: auto;
-}
-/* Keep both logo contours fully visible for the comparison. */
-.format-picture {
-  display: block;
-  border-radius: 10px;
-  cursor: zoom-in;
-}
-.format-picture img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-.comparison-labels, .comparison-outcomes {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  text-align: center;
-}
-.comparison-labels {
-  margin-bottom: 10px;
-  color: var(--muted);
-  font-size: 14px;
-}
-.comparison-labels strong:last-child { color: var(--blue); }
-.comparison-outcomes {
-  margin-top: 8px;
-  font-size: 12px;
-  line-height: 1.5;
 }
 
 figcaption {
