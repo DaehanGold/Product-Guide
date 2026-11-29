@@ -80,6 +80,27 @@ body { margin: 0; }
   height: auto;
 }
 
+.quality-example { margin: 20px 0; }
+.quality-labels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 10px;
+  text-align: center;
+}
+.quality-labels div {
+  padding: 10px 4px;
+  border-radius: 10px;
+  background: #fff0ed;
+  color: #9a3126;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.quality-labels div:last-child { background: #edf4ff; color: var(--blue); }
+.quality-labels span, .quality-labels strong { display: block; }
+.quality-example a { display: block; border-radius: 12px; overflow: hidden; cursor: zoom-in; }
+.quality-example img { display: block; width: 100%; height: auto; }
+
 figcaption {
   margin-top: 8px;
   color: var(--muted);
