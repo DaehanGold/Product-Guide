@@ -43,22 +43,3 @@ tabList.addEventListener('keydown', event => {
     }
   }
 });
-
-document.querySelector('.action-slot').hidden = false;
-document.querySelector('#copy-request').addEventListener('click', async () => {
-  const message = document.querySelector('#request-message').textContent.trim();
-  const fallback = document.querySelector('#copy-fallback');
-  const copyStatus = document.querySelector('#copy-status');
-  try {
-    await navigator.clipboard.writeText(message);
-    copyStatus.textContent = '요청 문구를 복사했어요.';
-    fallback.hidden = true;
-  } catch {
-    const text = document.querySelector('#request-text');
-    text.value = message;
-    fallback.hidden = false;
-    copyStatus.textContent = '아래 문구를 직접 복사해주세요.';
-    text.focus();
-    text.select();
-  }
-});

@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f1f5fb">
-  <meta name="description" content="우드케이스 레이저 각인에 필요한 로고 원본과 파일 요청 방법을 안내합니다.">
+  <meta name="description" content="우드케이스 로고 각인 예시와 각인에 필요한 AI·EPS 원본 파일을 쉽게 안내합니다.">
   <title>우드케이스 각인 안내</title>
-  <link rel="stylesheet" href="./style.css">
-  <script src="./app.js" defer></script>
+  <link rel="stylesheet" href="./style.css?v=engraving-3">
+  <script src="./app.js?v=engraving-3" defer></script>
 </head>
 <body>
   <main class="guide">
@@ -17,64 +17,52 @@
 
     <div class="viewer">
       <section class="topic-panel overview" id="panel-overview">
-        <h2><strong>AI 또는 EPS</strong> 로고 원본을 보내주세요</h2>
-        <p>우드케이스에 로고를 레이저로 새길 때 쓰는 파일이에요.</p>
-        <p class="file-note">AI는 Adobe Illustrator 파일이에요.</p>
+        <h2>우드케이스에<br><strong>로고를 새겨드려요</strong></h2>
+        <p>보내주신 로고를 케이스 표면에<br>레이저로 새기는 서비스예요.</p>
+        <figure class="product-example">
+          <div class="product-photo">
+            <img src="./assets/card-01.png" width="1080" height="1350" alt="갈색 우드케이스 뚜껑에 금색 회사 로고가 새겨진 실제 제품 두 개" fetchpriority="high">
+          </div>
+          <figcaption>실제 로고 각인 예시</figcaption>
+        </figure>
+        <p class="file-note">각인을 원하시면 <strong>AI 또는 EPS 로고 원본</strong>을 준비해주세요.</p>
       </section>
 
       <section class="topic-panel" id="panel-original">
-        <h2>각인에는 로고의 선과 모양 정보가 필요해요</h2>
-        <dl class="comparison">
+        <h2>AI와 EPS는<br>어떤 파일인가요?</h2>
+        <p>디자이너가 로고를 만들 때 저장하는 파일 형식이에요.</p>
+        <dl class="file-types">
           <div>
-            <dt>로고 원본</dt>
-            <dd>로고를 이루는 선과 면의 정보가 담겨 있어요.</dd>
+            <dt>AI <span>.ai</span></dt>
+            <dd>로고를 만드는 프로그램인<br>Adobe Illustrator(일러스트레이터)의 파일이에요.</dd>
           </div>
           <div>
-            <dt>사진과 캡처</dt>
-            <dd>작은 점(픽셀)으로 이루어져 있어요.</dd>
+            <dt>EPS <span>.eps</span></dt>
+            <dd>로고를 여러 디자인 프로그램에서 열 수 있도록 저장한 파일이에요.</dd>
           </div>
         </dl>
+        <p class="file-note">로고의 선과 모양 정보가 담긴 <strong>AI 또는 EPS 원본</strong>을 보내주세요.</p>
       </section>
 
       <section class="topic-panel" id="panel-formats">
-        <h2>보낼 수 있는 파일을 확인하세요</h2>
-        <dl class="comparison">
-          <div>
-            <dt>사용할 수 있어요</dt>
-            <dd><strong>AI(.ai) 또는 EPS(.eps) 로고 원본</strong></dd>
+        <h2>JPG나 PNG로는<br>왜 각인이 어려운가요?</h2>
+        <p>JPG·PNG·GIF와 캡처는 작은 점(픽셀)으로 이루어진 이미지예요. 로고를 그린 선의 정보는 담겨 있지 않아요.</p>
+        <figure class="format-example">
+          <div class="format-picture">
+            <img src="./assets/card-02.png" width="1080" height="1350" alt="확대한 이미지의 다이아몬드는 작은 점으로, 로고 원본의 다이아몬드는 연결된 선으로 표시한 비교 그림" loading="lazy">
           </div>
-          <div>
-            <dt>각인에 사용할 수 없어요</dt>
-            <dd>JPG, PNG, GIF, 캡처 이미지</dd>
-          </div>
-        </dl>
-        <p class="file-note">파일 이름 끝의 확장자만 바꿔도 로고 원본이 되지는 않아요.</p>
-      </section>
-
-      <section class="topic-panel" id="panel-request">
-        <h2>로고를 만든 곳에<br>원본을 요청하세요</h2>
-        <p>디자이너나 제작 업체에 아래 문구를 보내세요.</p>
-        <blockquote id="request-message">우드케이스 레이저 각인에 사용할 로고 AI 또는 EPS 원본 파일을 보내주세요.</blockquote>
-        <div class="action-slot" hidden>
-          <button class="copy-button" id="copy-request" type="button">요청 문구 복사</button>
-          <p class="copy-status" id="copy-status" role="status"></p>
-          <div class="copy-fallback" id="copy-fallback" hidden>
-            <label for="request-text">요청 문구를 선택해 복사하세요.</label>
-            <textarea id="request-text" readonly rows="3"></textarea>
-          </div>
-        </div>
-        <p class="file-note">받은 로고 원본은 그대로 전달해주세요.</p>
+          <figcaption>이미지와 로고 원본의 차이를 보여주는 설명용 그림</figcaption>
+        </figure>
+        <p>저희 각인 작업에는 로고의 선과 모양을 확인할 수 있는 <strong>AI 또는 EPS 원본</strong>이 필요해요.</p>
+        <p class="file-note">파일 이름 끝을 .ai나 .eps로 바꿔도 원본 파일이 되지는 않아요.</p>
       </section>
     </div>
 
     <nav class="topic-tabs" aria-label="각인 안내 항목">
-      <a id="tab-overview" href="#panel-overview">준비할 파일</a>
-      <a id="tab-original" href="#panel-original">원본이 필요한 이유</a>
-      <a id="tab-formats" href="#panel-formats">파일 형식</a>
-      <a id="tab-request" href="#panel-request">원본 요청 방법</a>
+      <a id="tab-overview" href="#panel-overview">각인 예시</a>
+      <a id="tab-original" href="#panel-original">AI·EPS란?</a>
+      <a id="tab-formats" href="#panel-formats">이미지는 왜 안 되나요?</a>
     </nav>
-
-
   </main>
 </body>
 </html>
