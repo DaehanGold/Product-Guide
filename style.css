@@ -79,17 +79,34 @@ body { margin: 0; }
   width: 100%;
   height: auto;
 }
-.format-picture { aspect-ratio: 936 / 405; }
-
-/* Show the existing comparison diagram without its original card text. */
-.format-picture img {
-  position: absolute;
-  width: 115.384616%;
-  height: auto;
-  max-width: none;
-  left: -7.692308%;
+/* Keep both logo contours fully visible for the comparison. */
+.format-picture {
+  display: block;
+  border-radius: 10px;
+  cursor: zoom-in;
 }
-.format-picture img { top: -146.17284%; }
+.format-picture img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.comparison-labels, .comparison-outcomes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  text-align: center;
+}
+.comparison-labels {
+  margin-bottom: 10px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.comparison-labels strong:last-child { color: var(--blue); }
+.comparison-outcomes {
+  margin-top: 8px;
+  font-size: 12px;
+  line-height: 1.5;
+}
 
 figcaption {
   margin-top: 8px;
